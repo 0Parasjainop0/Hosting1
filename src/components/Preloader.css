@@ -1,0 +1,633 @@
+.preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at 50% 30%, #020408 0%, #000000 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), visibility 1.2s, transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden
+}
+
+.preloader.hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.1)
+}
+
+.preloader-content {
+    text-align: center;
+    position: relative;
+    z-index: 10
+}
+
+/* ============================================
+   PRELOADER 3D OBJECTS (Scoped)
+   ============================================ */
+.preloader-objects {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    perspective: 1000px;
+    z-index: 1
+}
+
+/* 3D Rotating Cubes */
+.p-floating-cube {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    transform-style: preserve-3d
+}
+
+.p-cube-1 {
+    top: 20%;
+    left: 20%;
+    animation: pCubeFloat1 20s ease-in-out infinite, pCubeRotate 15s linear infinite
+}
+
+.p-cube-2 {
+    bottom: 20%;
+    right: 20%;
+    width: 30px;
+    height: 30px;
+    animation: pCubeFloat2 25s ease-in-out infinite, pCubeRotate 20s linear infinite reverse
+}
+
+.p-cube-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 2px solid rgba(0, 245, 255, 0.4);
+    background: rgba(0, 245, 255, 0.05);
+    backdrop-filter: blur(5px)
+}
+
+.p-cube-face.p-front {
+    transform: translateZ(20px)
+}
+
+.p-cube-face.p-back {
+    transform: translateZ(-20px) rotateY(180deg)
+}
+
+.p-cube-face.p-top {
+    transform: rotateX(90deg) translateZ(20px)
+}
+
+.p-cube-face.p-bottom {
+    transform: rotateX(-90deg) translateZ(20px)
+}
+
+.p-cube-face.p-left {
+    transform: rotateY(-90deg) translateZ(20px)
+}
+
+.p-cube-face.p-right {
+    transform: rotateY(90deg) translateZ(20px)
+}
+
+.p-cube-2 .p-cube-face.p-front {
+    transform: translateZ(15px)
+}
+
+.p-cube-2 .p-cube-face.p-back {
+    transform: translateZ(-15px) rotateY(180deg)
+}
+
+.p-cube-2 .p-cube-face.p-top {
+    transform: rotateX(90deg) translateZ(15px)
+}
+
+.p-cube-2 .p-cube-face.p-bottom {
+    transform: rotateX(-90deg) translateZ(15px)
+}
+
+.p-cube-2 .p-cube-face.p-left {
+    transform: rotateY(-90deg) translateZ(15px)
+}
+
+.p-cube-2 .p-cube-face.p-right {
+    transform: rotateY(90deg) translateZ(15px)
+}
+
+@keyframes pCubeFloat1 {
+
+    0%,
+    100% {
+        transform: translateY(0) translateX(0)
+    }
+
+    25% {
+        transform: translateY(-30px) translateX(15px)
+    }
+
+    50% {
+        transform: translateY(-15px) translateX(-10px)
+    }
+
+    75% {
+        transform: translateY(-40px) translateX(10px)
+    }
+}
+
+@keyframes pCubeFloat2 {
+
+    0%,
+    100% {
+        transform: translateY(0)
+    }
+
+    50% {
+        transform: translateY(-50px)
+    }
+}
+
+@keyframes pCubeRotate {
+    0% {
+        transform: rotateX(0deg) rotateY(0deg)
+    }
+
+    100% {
+        transform: rotateX(360deg) rotateY(360deg)
+    }
+}
+
+/* Glowing Spheres */
+.p-floating-sphere {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(0, 245, 255, 0.4), rgba(0, 245, 255, 0.1) 40%, transparent 70%);
+    box-shadow: 0 0 60px rgba(0, 245, 255, 0.4), inset 0 0 30px rgba(0, 245, 255, 0.2)
+}
+
+.p-sphere-1 {
+    width: 80px;
+    height: 80px;
+    bottom: 25%;
+    left: 10%;
+    animation: pSphereFloat1 18s ease-in-out infinite
+}
+
+.p-sphere-2 {
+    width: 50px;
+    height: 50px;
+    top: 25%;
+    right: 10%;
+    animation: pSphereFloat2 22s ease-in-out infinite
+}
+
+@keyframes pSphereFloat1 {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1)
+    }
+
+    50% {
+        transform: translateY(-60px) scale(1.1)
+    }
+}
+
+@keyframes pSphereFloat2 {
+
+    0%,
+    100% {
+        transform: translateY(0) translateX(0)
+    }
+
+    33% {
+        transform: translateY(-30px) translateX(-20px)
+    }
+
+    66% {
+        transform: translateY(-15px) translateX(15px)
+    }
+}
+
+/* Neon Rings */
+.p-floating-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 3px solid rgba(0, 245, 255, 0.3);
+    box-shadow: 0 0 30px rgba(0, 245, 255, 0.3), inset 0 0 30px rgba(0, 245, 255, 0.1)
+}
+
+.p-ring-1 {
+    width: 120px;
+    height: 120px;
+    bottom: 15%;
+    right: 15%;
+    animation: pRingFloat 15s ease-in-out infinite, pRingRotate 30s linear infinite
+}
+
+.p-ring-2 {
+    width: 60px;
+    height: 60px;
+    top: 15%;
+    left: 15%;
+    animation: pRingFloat 12s ease-in-out infinite reverse
+}
+
+@keyframes pRingFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) rotateX(60deg)
+    }
+
+    50% {
+        transform: translateY(-40px) rotateX(60deg)
+    }
+}
+
+@keyframes pRingRotate {
+    0% {
+        transform: rotateX(60deg) rotateZ(0deg)
+    }
+
+    100% {
+        transform: rotateX(60deg) rotateZ(360deg)
+    }
+}
+
+/* ============================================
+   EXISTING PRELOADER LOGIC
+   ============================================ */
+
+/* 3D Holographic Rings (Central) */
+.preloader-rings {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 280px;
+    height: 280px;
+    perspective: 1000px
+}
+
+.ring {
+    position: absolute;
+    border: 3px solid transparent;
+    border-radius: 50%;
+    transform-style: preserve-3d
+}
+
+.ring-1 {
+    width: 100%;
+    height: 100%;
+    border-top-color: #00f5ff;
+    border-bottom-color: rgba(0, 245, 255, 0.2);
+    box-shadow: 0 0 30px #00f5ff, inset 0 0 30px rgba(0, 245, 255, 0.1);
+    animation: ring3D1 3s linear infinite
+}
+
+.ring-2 {
+    width: 80%;
+    height: 80%;
+    top: 10%;
+    left: 10%;
+    border-right-color: #0891b2;
+    border-left-color: rgba(8, 145, 178, 0.2);
+    box-shadow: 0 0 25px #0891b2;
+    animation: ring3D2 2.5s linear infinite reverse
+}
+
+.ring-3 {
+    width: 60%;
+    height: 60%;
+    top: 20%;
+    left: 20%;
+    border-top-color: #22d3ee;
+    border-bottom-color: rgba(34, 211, 238, 0.2);
+    box-shadow: 0 0 20px #22d3ee;
+    animation: ring3D3 2s linear infinite
+}
+
+.ring-4 {
+    width: 40%;
+    height: 40%;
+    top: 30%;
+    left: 30%;
+    border-right-color: #06b6d4;
+    border-left-color: rgba(6, 182, 212, 0.2);
+    box-shadow: 0 0 15px #06b6d4;
+    animation: ring3D4 1.5s linear infinite reverse
+}
+
+@keyframes ring3D1 {
+    0% {
+        transform: rotateX(45deg) rotateY(0deg) rotateZ(0deg)
+    }
+
+    100% {
+        transform: rotateX(45deg) rotateY(360deg) rotateZ(0deg)
+    }
+}
+
+@keyframes ring3D2 {
+    0% {
+        transform: rotateX(-35deg) rotateY(0deg) rotateZ(0deg)
+    }
+
+    100% {
+        transform: rotateX(-35deg) rotateY(360deg) rotateZ(0deg)
+    }
+}
+
+@keyframes ring3D3 {
+    0% {
+        transform: rotateX(55deg) rotateY(0deg) rotateZ(0deg)
+    }
+
+    100% {
+        transform: rotateX(55deg) rotateY(360deg) rotateZ(0deg)
+    }
+}
+
+@keyframes ring3D4 {
+    0% {
+        transform: rotateX(-45deg) rotateY(0deg) rotateZ(0deg)
+    }
+
+    100% {
+        transform: rotateX(-45deg) rotateY(360deg) rotateZ(0deg)
+    }
+}
+
+/* Glowing Core */
+.preloader-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle, #00f5ff 0%, rgba(0, 245, 255, 0.5) 40%, transparent 70%);
+    border-radius: 50%;
+    animation: corePulse 2s ease-in-out infinite;
+    box-shadow: 0 0 60px #00f5ff, 0 0 100px rgba(0, 245, 255, 0.5)
+}
+
+@keyframes corePulse {
+
+    0%,
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.3);
+        opacity: 0.7
+    }
+}
+
+/* Holographic Logo */
+.preloader-logo {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 60px;
+    animation: logoHolo 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 40px rgba(0, 245, 255, 0.8));
+    position: relative;
+    z-index: 2
+}
+
+.preloader-logo svg {
+    width: 100%;
+    height: 100%
+}
+
+@keyframes logoHolo {
+
+    0%,
+    100% {
+        transform: translateY(0) rotateY(0deg);
+        filter: drop-shadow(0 0 40px rgba(0, 245, 255, 0.8))
+    }
+
+    25% {
+        transform: translateY(-15px) rotateY(10deg);
+        filter: drop-shadow(0 0 60px rgba(0, 245, 255, 1))
+    }
+
+    50% {
+        transform: translateY(-10px) rotateY(-5deg);
+        filter: drop-shadow(0 0 50px rgba(0, 245, 255, 0.9))
+    }
+
+    75% {
+        transform: translateY(-20px) rotateY(5deg);
+        filter: drop-shadow(0 0 70px rgba(0, 245, 255, 1))
+    }
+}
+
+/* Cyber Text Wave */
+.preloader-text {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 60px;
+    position: relative;
+    z-index: 2
+}
+
+.preloader-text span {
+    font-size: 3.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #00f5ff 0%, #0891b2 25%, #22d3ee 50%, #06b6d4 75%, #00f5ff 100%);
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: letterWave 1.5s ease-in-out infinite, textGlow 3s linear infinite;
+    text-shadow: 0 0 40px rgba(0, 245, 255, 0.5)
+}
+
+@keyframes letterWave {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1) rotateX(0deg)
+    }
+
+    50% {
+        transform: translateY(-25px) scale(1.1) rotateX(10deg)
+    }
+}
+
+@keyframes textGlow {
+    0% {
+        background-position: 0% center
+    }
+
+    100% {
+        background-position: 300% center
+    }
+}
+
+.preloader-text span:nth-child(1) {
+    animation-delay: 0s
+}
+
+.preloader-text span:nth-child(2) {
+    animation-delay: 0.1s
+}
+
+.preloader-text span:nth-child(3) {
+    animation-delay: 0.2s
+}
+
+.preloader-text span:nth-child(4) {
+    animation-delay: 0.3s
+}
+
+.preloader-text span:nth-child(5) {
+    animation-delay: 0.4s
+}
+
+.preloader-text span:nth-child(6) {
+    animation-delay: 0.5s
+}
+
+.preloader-text span:nth-child(7) {
+    animation-delay: 0.6s
+}
+
+.preloader-text span:nth-child(8) {
+    animation-delay: 0.7s
+}
+
+.preloader-text span:nth-child(9) {
+    animation-delay: 0.8s
+}
+
+.preloader-text span:nth-child(10) {
+    animation-delay: 0.9s
+}
+
+/* Holographic Progress Bar */
+.preloader-bar {
+    width: 380px;
+    height: 8px;
+    background: rgba(0, 245, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 0 auto 28px;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.4);
+    position: relative;
+    z-index: 2
+}
+
+.preloader-bar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(0, 245, 255, 0.2);
+    border-radius: 10px
+}
+
+.preloader-progress {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #00f5ff 0%, #0891b2 25%, #22d3ee 50%, #06b6d4 75%, #00f5ff 100%);
+    background-size: 400% 100%;
+    border-radius: 10px;
+    animation: loadProgress 3s cubic-bezier(0.4, 0, 0.2, 1) forwards, progressShimmer 1.5s linear infinite;
+    box-shadow: 0 0 30px #00f5ff, 0 0 60px rgba(0, 245, 255, 0.5)
+}
+
+@keyframes loadProgress {
+    0% {
+        width: 0
+    }
+
+    20% {
+        width: 20%
+    }
+
+    50% {
+        width: 60%
+    }
+
+    80% {
+        width: 85%
+    }
+
+    100% {
+        width: 100%
+    }
+}
+
+@keyframes progressShimmer {
+    0% {
+        background-position: 400% 0
+    }
+
+    100% {
+        background-position: 0% 0
+    }
+}
+
+/* Status with Typing Effect */
+.preloader-status {
+    font-size: 13px;
+    color: rgba(148, 163, 184, 0.8);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    animation: statusBlink 1s step-end infinite;
+    position: relative;
+    z-index: 2
+}
+
+@keyframes statusBlink {
+
+    0%,
+    100% {
+        opacity: 1
+    }
+
+    50% {
+        opacity: 0.3
+    }
+}
+
+/* Floating Particles (Small) */
+.preloader-particles {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 2
+}
+
+.preloader-particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #00f5ff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00f5ff;
+    animation: floatParticle 4s ease-in-out infinite
+}
+
+@keyframes floatParticle {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.6
+    }
+
+    50% {
+        transform: translate(var(--tx), var(--ty)) scale(1.5);
+        opacity: 1
+    }
+}

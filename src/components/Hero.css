@@ -1,0 +1,672 @@
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 160px 40px 120px;
+    z-index: 1;
+    overflow: hidden
+}
+
+/* ============================================
+   FLOATING 3D OBJECTS
+   ============================================ */
+.hero-objects {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    perspective: 1000px
+}
+
+/* 3D Rotating Cubes */
+.floating-cube {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    transform-style: preserve-3d
+}
+
+.cube-1 {
+    top: 15%;
+    left: 8%;
+    animation: cubeFloat1 20s ease-in-out infinite, cubeRotate 15s linear infinite
+}
+
+.cube-2 {
+    top: 25%;
+    right: 12%;
+    width: 45px;
+    height: 45px;
+    animation: cubeFloat2 25s ease-in-out infinite, cubeRotate 20s linear infinite reverse
+}
+
+.cube-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 2px solid rgba(0, 245, 255, 0.4);
+    background: rgba(0, 245, 255, 0.05);
+    backdrop-filter: blur(5px)
+}
+
+.cube-face.front {
+    transform: translateZ(30px)
+}
+
+.cube-face.back {
+    transform: translateZ(-30px) rotateY(180deg)
+}
+
+.cube-face.top {
+    transform: rotateX(90deg) translateZ(30px)
+}
+
+.cube-face.bottom {
+    transform: rotateX(-90deg) translateZ(30px)
+}
+
+.cube-face.left {
+    transform: rotateY(-90deg) translateZ(30px)
+}
+
+.cube-face.right {
+    transform: rotateY(90deg) translateZ(30px)
+}
+
+.cube-2 .cube-face.front {
+    transform: translateZ(22px)
+}
+
+.cube-2 .cube-face.back {
+    transform: translateZ(-22px) rotateY(180deg)
+}
+
+.cube-2 .cube-face.top {
+    transform: rotateX(90deg) translateZ(22px)
+}
+
+.cube-2 .cube-face.bottom {
+    transform: rotateX(-90deg) translateZ(22px)
+}
+
+.cube-2 .cube-face.left {
+    transform: rotateY(-90deg) translateZ(22px)
+}
+
+.cube-2 .cube-face.right {
+    transform: rotateY(90deg) translateZ(22px)
+}
+
+@keyframes cubeFloat1 {
+
+    0%,
+    100% {
+        transform: translateY(0) translateX(0)
+    }
+
+    25% {
+        transform: translateY(-40px) translateX(20px)
+    }
+
+    50% {
+        transform: translateY(-20px) translateX(-10px)
+    }
+
+    75% {
+        transform: translateY(-50px) translateX(15px)
+    }
+}
+
+@keyframes cubeFloat2 {
+
+    0%,
+    100% {
+        transform: translateY(0)
+    }
+
+    50% {
+        transform: translateY(-60px)
+    }
+}
+
+@keyframes cubeRotate {
+    0% {
+        transform: rotateX(0deg) rotateY(0deg)
+    }
+
+    100% {
+        transform: rotateX(360deg) rotateY(360deg)
+    }
+}
+
+/* Glowing Spheres */
+.floating-sphere {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(0, 245, 255, 0.4), rgba(0, 245, 255, 0.1) 40%, transparent 70%);
+    box-shadow: 0 0 60px rgba(0, 245, 255, 0.4), inset 0 0 30px rgba(0, 245, 255, 0.2)
+}
+
+.sphere-1 {
+    width: 100px;
+    height: 100px;
+    bottom: 20%;
+    left: 5%;
+    animation: sphereFloat1 18s ease-in-out infinite
+}
+
+.sphere-2 {
+    width: 70px;
+    height: 70px;
+    top: 35%;
+    right: 5%;
+    animation: sphereFloat2 22s ease-in-out infinite
+}
+
+@keyframes sphereFloat1 {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1)
+    }
+
+    50% {
+        transform: translateY(-80px) scale(1.1)
+    }
+}
+
+@keyframes sphereFloat2 {
+
+    0%,
+    100% {
+        transform: translateY(0) translateX(0)
+    }
+
+    33% {
+        transform: translateY(-40px) translateX(-30px)
+    }
+
+    66% {
+        transform: translateY(-20px) translateX(20px)
+    }
+}
+
+/* Neon Rings */
+.floating-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 3px solid rgba(0, 245, 255, 0.3);
+    box-shadow: 0 0 30px rgba(0, 245, 255, 0.3), inset 0 0 30px rgba(0, 245, 255, 0.1)
+}
+
+.ring-1 {
+    width: 150px;
+    height: 150px;
+    bottom: 30%;
+    right: 10%;
+    animation: ringFloat 15s ease-in-out infinite, ringRotate 30s linear infinite
+}
+
+.ring-2 {
+    width: 80px;
+    height: 80px;
+    top: 20%;
+    left: 20%;
+    animation: ringFloat 12s ease-in-out infinite reverse
+}
+
+@keyframes ringFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) rotateX(60deg)
+    }
+
+    50% {
+        transform: translateY(-50px) rotateX(60deg)
+    }
+}
+
+@keyframes ringRotate {
+    0% {
+        transform: rotateX(60deg) rotateZ(0deg)
+    }
+
+    100% {
+        transform: rotateX(60deg) rotateZ(360deg)
+    }
+}
+
+/* Mini Server Rack */
+.server-rack {
+    position: absolute;
+    bottom: 25%;
+    left: 10%;
+    background: linear-gradient(145deg, rgba(15, 25, 40, 0.9), rgba(5, 10, 20, 0.95));
+    border: 1px solid rgba(0, 245, 255, 0.2);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    animation: rackFloat 20s ease-in-out infinite;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5)
+}
+
+.rack-unit {
+    display: flex;
+    gap: 6px;
+    padding: 8px 12px;
+    background: rgba(0, 245, 255, 0.05);
+    border-radius: 6px;
+    border: 1px solid rgba(0, 245, 255, 0.1)
+}
+
+.led {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(100, 116, 139, 0.3)
+}
+
+.led.active {
+    background: #22c55e;
+    box-shadow: 0 0 10px #22c55e;
+    animation: ledBlink 2s infinite
+}
+
+@keyframes rackFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(-3deg)
+    }
+
+    50% {
+        transform: translateY(-30px) rotate(3deg)
+    }
+}
+
+@keyframes ledBlink {
+
+    0%,
+    100% {
+        opacity: 1
+    }
+
+    50% {
+        opacity: 0.4
+    }
+}
+
+/* Floating Code Block */
+.code-block {
+    position: absolute;
+    top: 30%;
+    right: 8%;
+    background: linear-gradient(145deg, rgba(15, 25, 40, 0.95), rgba(5, 10, 20, 0.98));
+    border: 1px solid rgba(0, 245, 255, 0.2);
+    border-radius: 16px;
+    padding: 16px 20px;
+    font-family: 'SF Mono', Monaco, monospace;
+    font-size: 12px;
+    animation: codeFloat 22s ease-in-out infinite;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5)
+}
+
+.code-line {
+    display: block;
+    color: rgba(0, 245, 255, 0.8);
+    margin-bottom: 6px;
+    opacity: 0;
+    animation: typeIn 0.5s ease forwards
+}
+
+.code-line:nth-child(1) {
+    animation-delay: 0.5s
+}
+
+.code-line:nth-child(2) {
+    animation-delay: 1.5s;
+    color: #22c55e
+}
+
+.code-line:nth-child(3) {
+    animation-delay: 2.5s;
+    color: #22c55e
+}
+
+@keyframes codeFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(2deg)
+    }
+
+    50% {
+        transform: translateY(-40px) rotate(-2deg)
+    }
+}
+
+@keyframes typeIn {
+    0% {
+        opacity: 0;
+        transform: translateX(-10px)
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0)
+    }
+}
+
+/* ============================================
+   HERO CONTENT
+   ============================================ */
+.hero-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2
+}
+
+/* Animated Badge */
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 32px 14px 20px;
+    background: linear-gradient(135deg, rgba(0, 245, 255, 0.15) 0%, rgba(0, 245, 255, 0.03) 100%);
+    border: 1px solid rgba(0, 245, 255, 0.3);
+    border-radius: 100px;
+    margin-bottom: 48px;
+    animation: fadeInDown 1s ease, badgeGlow 3s ease-in-out infinite;
+    box-shadow: 0 0 50px rgba(0, 245, 255, 0.2), 0 0 100px rgba(0, 245, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px)
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+@keyframes badgeGlow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 50px rgba(0, 245, 255, 0.2), 0 0 100px rgba(0, 245, 255, 0.1)
+    }
+
+    50% {
+        box-shadow: 0 0 70px rgba(0, 245, 255, 0.3), 0 0 140px rgba(0, 245, 255, 0.15)
+    }
+}
+
+.badge-pulse {
+    width: 14px;
+    height: 14px;
+    background: #00f5ff;
+    border-radius: 50%;
+    position: relative;
+    animation: pulseCore 2s infinite
+}
+
+.badge-pulse::before,
+.badge-pulse::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border: 2px solid #00f5ff;
+    border-radius: 50%;
+    animation: pulseRing 2s infinite
+}
+
+.badge-pulse::after {
+    inset: -8px;
+    animation-delay: 0.5s
+}
+
+@keyframes pulseCore {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 245, 255, 0.6)
+    }
+
+    50% {
+        box-shadow: 0 0 20px 5px rgba(0, 245, 255, 0.3)
+    }
+}
+
+@keyframes pulseRing {
+    0% {
+        transform: scale(1);
+        opacity: 1
+    }
+
+    100% {
+        transform: scale(1.8);
+        opacity: 0
+    }
+}
+
+.hero-badge span:last-child {
+    font-size: 14px;
+    font-weight: 700;
+    color: rgba(148, 163, 184, 0.95);
+    letter-spacing: 1.5px
+}
+
+/* Title */
+.hero-title {
+    font-size: clamp(3.5rem, 10vw, 6.5rem);
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 36px;
+    animation: fadeInUp 1s ease 0.2s backwards;
+    letter-spacing: -0.04em
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+.hero-subtitle {
+    font-size: 1.35rem;
+    color: rgba(148, 163, 184, 0.9);
+    margin-bottom: 56px;
+    line-height: 1.9;
+    animation: fadeInUp 1s ease 0.4s backwards;
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto
+}
+
+/* CTA */
+.hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 100px;
+    animation: fadeInUp 1s ease 0.6s backwards
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #00f5ff 0%, #0891b2 50%, #06b6d4 100%);
+    color: #020408;
+    padding: 22px 48px;
+    font-size: 17px;
+    font-weight: 800;
+    border-radius: 18px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 10px 40px rgba(0, 245, 255, 0.4), 0 0 0 0 rgba(0, 245, 255, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    position: relative;
+    overflow: hidden
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.6s
+}
+
+.btn-primary:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 20px 60px rgba(0, 245, 255, 0.5), 0 0 0 4px rgba(0, 245, 255, 0.2)
+}
+
+.btn-primary:hover::before {
+    left: 100%
+}
+
+.btn-outline {
+    background: rgba(0, 245, 255, 0.05);
+    color: #f0f9ff;
+    border: 2px solid rgba(0, 245, 255, 0.35);
+    padding: 20px 46px;
+    font-size: 17px;
+    font-weight: 800;
+    border-radius: 18px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(15px);
+    cursor: pointer;
+    font-family: inherit
+}
+
+.btn-outline:hover {
+    border-color: #00f5ff;
+    background: rgba(0, 245, 255, 0.12);
+    transform: translateY(-6px);
+    box-shadow: 0 15px 50px rgba(0, 245, 255, 0.25), inset 0 0 30px rgba(0, 245, 255, 0.1)
+}
+
+.btn-lg {
+    padding: 24px 56px;
+    font-size: 18px
+}
+
+/* Stats */
+.hero-stats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    animation: fadeInUp 1s ease 0.8s backwards;
+    background: linear-gradient(145deg, rgba(15, 25, 40, 0.8) 0%, rgba(5, 10, 20, 0.9) 100%);
+    border: 1px solid rgba(0, 245, 255, 0.2);
+    border-radius: 28px;
+    padding: 36px 60px;
+    backdrop-filter: blur(25px);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4), 0 0 80px rgba(0, 245, 255, 0.1)
+}
+
+.stat {
+    text-align: center;
+    position: relative
+}
+
+.stat::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, #00f5ff, transparent);
+    opacity: 0;
+    transition: opacity 0.3s
+}
+
+.stat:hover::after {
+    opacity: 1
+}
+
+.stat-value {
+    display: block;
+    font-size: 2.8rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #00f5ff 0%, #22d3ee 50%, #0891b2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent
+}
+
+.stat-label {
+    font-size: 13px;
+    color: rgba(100, 116, 139, 0.9);
+    margin-top: 10px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 700
+}
+
+.stat-divider {
+    width: 2px;
+    height: 60px;
+    background: linear-gradient(180deg, transparent, rgba(0, 245, 255, 0.4), transparent);
+    border-radius: 2px
+}
+
+@media(max-width:1200px) {
+    .hero-objects {
+        display: none
+    }
+}
+
+@media(max-width:900px) {
+    .hero-stats {
+        flex-wrap: wrap;
+        gap: 32px;
+        padding: 32px 40px
+    }
+
+    .stat-divider {
+        display: none
+    }
+
+    .hero-cta {
+        flex-direction: column;
+        align-items: center
+    }
+
+    .btn-lg {
+        width: 100%;
+        max-width: 360px;
+        justify-content: center
+    }
+}

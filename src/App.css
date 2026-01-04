@@ -1,0 +1,515 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #020408;
+  color: #f0f9ff;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased
+}
+
+#root {
+  width: 100%
+}
+
+.app {
+  opacity: 0;
+  transition: opacity 1.5s cubic-bezier(0.4, 0, 0.2, 1)
+}
+
+.app.visible {
+  opacity: 1
+}
+
+.app.hidden {
+  opacity: 0
+}
+
+/* ============================================
+   ULTRA PREMIUM ANIMATED BACKGROUND
+   ============================================ */
+.bg-animation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden
+}
+
+/* Deep Space Gradient */
+.bg-animation::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 150% 100% at 50% -20%, rgba(0, 245, 255, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse 80% 50% at 100% 50%, rgba(8, 145, 178, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse 80% 50% at 0% 80%, rgba(6, 182, 212, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse 100% 100% at 50% 100%, rgba(0, 245, 255, 0.05) 0%, transparent 40%),
+    linear-gradient(180deg, #020408 0%, #0a1628 50%, #020408 100%);
+  animation: bgPulse 20s ease-in-out infinite
+}
+
+@keyframes bgPulse {
+
+  0%,
+  100% {
+    opacity: 1
+  }
+
+  50% {
+    opacity: 0.8
+  }
+}
+
+/* Massive Glowing Orbs with Depth */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  mix-blend-mode: screen;
+  will-change: transform
+}
+
+.orb-1 {
+  width: 1200px;
+  height: 1200px;
+  background: radial-gradient(circle, rgba(0, 245, 255, 0.4) 0%, rgba(0, 245, 255, 0.1) 30%, transparent 60%);
+  top: -500px;
+  right: -400px;
+  animation: orbFloat1 40s ease-in-out infinite
+}
+
+.orb-2 {
+  width: 900px;
+  height: 900px;
+  background: radial-gradient(circle, rgba(8, 145, 178, 0.35) 0%, rgba(8, 145, 178, 0.08) 30%, transparent 60%);
+  bottom: -300px;
+  left: -300px;
+  animation: orbFloat2 35s ease-in-out infinite
+}
+
+.orb-3 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.3) 0%, transparent 60%);
+  top: 40%;
+  right: 5%;
+  animation: orbFloat3 45s ease-in-out infinite
+}
+
+.orb-4 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.25) 0%, transparent 60%);
+  top: 60%;
+  left: 10%;
+  animation: orbFloat4 50s ease-in-out infinite
+}
+
+@keyframes orbFloat1 {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1)
+  }
+
+  25% {
+    transform: translate(80px, -60px) scale(1.1)
+  }
+
+  50% {
+    transform: translate(-50px, 80px) scale(0.95)
+  }
+
+  75% {
+    transform: translate(60px, 50px) scale(1.05)
+  }
+}
+
+@keyframes orbFloat2 {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1)
+  }
+
+  33% {
+    transform: translate(-70px, -80px) scale(1.15)
+  }
+
+  66% {
+    transform: translate(90px, 40px) scale(0.9)
+  }
+}
+
+@keyframes orbFloat3 {
+
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg)
+  }
+
+  50% {
+    transform: translate(-100px, 60px) rotate(180deg)
+  }
+}
+
+@keyframes orbFloat4 {
+
+  0%,
+  100% {
+    transform: translate(0, 0)
+  }
+
+  25% {
+    transform: translate(50px, -70px)
+  }
+
+  75% {
+    transform: translate(-60px, 40px)
+  }
+}
+
+/* Premium Particles with Trail Effect */
+.particles {
+  position: absolute;
+  width: 100%;
+  height: 100%
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #00f5ff;
+  border-radius: 50%;
+  box-shadow: 0 0 15px #00f5ff, 0 0 30px #00f5ff, 0 0 45px rgba(0, 245, 255, 0.6), 0 0 60px rgba(0, 245, 255, 0.3);
+  animation: particleRise linear infinite
+}
+
+.particle::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 40px;
+  background: linear-gradient(to bottom, rgba(0, 245, 255, 0.8), transparent);
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 2px
+}
+
+@keyframes particleRise {
+  0% {
+    transform: translateY(100vh) translateX(0) scale(0);
+    opacity: 0
+  }
+
+  5% {
+    opacity: 1;
+    transform: translateY(95vh) translateX(10px) scale(1)
+  }
+
+  95% {
+    opacity: 0.6;
+    transform: translateY(5vh) translateX(100px) scale(0.8)
+  }
+
+  100% {
+    transform: translateY(-5vh) translateX(110px) scale(0);
+    opacity: 0
+  }
+}
+
+/* Animated Hexagon Grid */
+.grid-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 245, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(rgba(0, 245, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 245, 255, 0.02) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(0, 0, 0, 0.5) 0%, transparent 70%);
+  animation: gridMove 60s linear infinite
+}
+
+@keyframes gridMove {
+  0% {
+    background-position: 0 0, 0 0, 0 0, 0 0
+  }
+
+  100% {
+    background-position: 100px 100px, 100px 100px, 20px 20px, 20px 20px
+  }
+}
+
+/* ============================================
+   GRADIENT TEXT EFFECTS
+   ============================================ */
+.gradient-text {
+  background: linear-gradient(135deg, #00f5ff 0%, #0891b2 25%, #22d3ee 50%, #06b6d4 75%, #00f5ff 100%);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientFlow 4s linear infinite
+}
+
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% center
+  }
+
+  100% {
+    background-position: 300% center
+  }
+}
+
+/* Rainbow Shimmer Effect */
+.rainbow-text {
+  background: linear-gradient(90deg, #00f5ff, #0ea5e9, #8b5cf6, #ec4899, #f43f5e, #f97316, #eab308, #22c55e, #00f5ff);
+  background-size: 400% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: rainbow 8s linear infinite
+}
+
+@keyframes rainbow {
+  0% {
+    background-position: 0% center
+  }
+
+  100% {
+    background-position: 400% center
+  }
+}
+
+/* ============================================
+   GLOBAL CONTAINER
+   ============================================ */
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 40px;
+  padding-right: 40px
+}
+
+/* ============================================
+   SECTION HEADERS - ULTRA PREMIUM
+   ============================================ */
+.section-header {
+  text-align: center;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 100px;
+  position: relative
+}
+
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 28px;
+  background: linear-gradient(135deg, rgba(0, 245, 255, 0.15) 0%, rgba(0, 245, 255, 0.03) 100%);
+  border: 1px solid rgba(0, 245, 255, 0.3);
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #00f5ff;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  margin-bottom: 32px;
+  box-shadow: 0 0 40px rgba(0, 245, 255, 0.15), 0 0 80px rgba(0, 245, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  animation: tagFloat 3s ease-in-out infinite
+}
+
+@keyframes tagFloat {
+
+  0%,
+  100% {
+    transform: translateY(0)
+  }
+
+  50% {
+    transform: translateY(-5px)
+  }
+}
+
+.section-title {
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-weight: 900;
+  margin-bottom: 28px;
+  letter-spacing: -0.03em;
+  line-height: 1.1
+}
+
+.section-subtitle {
+  font-size: 1.25rem;
+  color: rgba(148, 163, 184, 0.85);
+  line-height: 1.9;
+  max-width: 650px;
+  margin-left: auto;
+  margin-right: auto
+}
+
+/* ============================================
+   GLASSMORPHISM CARD BASE
+   ============================================ */
+.glass-card {
+  background: linear-gradient(145deg, rgba(15, 25, 40, 0.8) 0%, rgba(5, 10, 20, 0.9) 100%);
+  border: 1px solid rgba(0, 245, 255, 0.12);
+  border-radius: 28px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.5), transparent);
+  opacity: 0;
+  transition: opacity 0.5s
+}
+
+.glass-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(0, 245, 255, 0.08) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.5s
+}
+
+.glass-card:hover {
+  border-color: rgba(0, 245, 255, 0.3);
+  transform: translateY(-12px);
+  box-shadow: 0 40px 100px rgba(0, 245, 255, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.05) inset
+}
+
+.glass-card:hover::before {
+  opacity: 1
+}
+
+.glass-card:hover::after {
+  opacity: 1
+}
+
+/* ============================================
+   PREMIUM SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar {
+  width: 10px
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 245, 255, 0.02);
+  border-radius: 10px
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00f5ff 0%, #0891b2 50%, #06b6d4 100%);
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0, 245, 255, 0.5)
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #22d3ee 0%, #06b6d4 100%)
+}
+
+/* Selection */
+::selection {
+  background: rgba(0, 245, 255, 0.3);
+  color: #fff
+}
+
+/* ============================================
+   BUTTON ANIMATIONS
+   ============================================ */
+.btn-primary,
+.btn-outline {
+  position: relative;
+  overflow: hidden
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left 0.6s
+}
+
+.btn-primary:hover::before {
+  left: 100%
+}
+
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(135deg, #00f5ff, #0891b2, #22d3ee, #00f5ff);
+  background-size: 400% 400%;
+  border-radius: inherit;
+  z-index: -1;
+  animation: borderGlow 3s ease infinite;
+  opacity: 0;
+  transition: opacity 0.3s
+}
+
+.btn-primary:hover::after {
+  opacity: 1
+}
+
+@keyframes borderGlow {
+  0% {
+    background-position: 0% 50%
+  }
+
+  50% {
+    background-position: 100% 50%
+  }
+
+  100% {
+    background-position: 0% 50%
+  }
+}
+
+/* Magnetic Button Effect */
+.btn-magnetic {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)
+}

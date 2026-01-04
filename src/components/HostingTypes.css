@@ -1,0 +1,184 @@
+.hosting-types {
+    position: relative;
+    z-index: 1;
+    padding: 140px 0
+}
+
+.hosting-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    max-width: 1280px;
+    margin: 0 auto
+}
+
+/* Ultra Premium Floating Cards */
+.hosting-card {
+    background: linear-gradient(145deg, rgba(15, 25, 40, 0.85) 0%, rgba(5, 10, 20, 0.95) 100%);
+    border: 1px solid rgba(0, 245, 255, 0.1);
+    border-radius: 32px;
+    padding: 48px 36px;
+    text-align: center;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(20px)
+}
+
+/* Animated Border Gradient */
+.hosting-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 32px;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(0, 245, 255, 0.3), transparent 50%, rgba(0, 245, 255, 0.1));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.5s
+}
+
+/* Top Glow Line */
+.hosting-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 20%;
+    right: 20%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00f5ff, transparent);
+    opacity: 0;
+    transition: all 0.5s;
+    transform: scaleX(0)
+}
+
+.hosting-card:hover {
+    border-color: rgba(0, 245, 255, 0.3);
+    transform: translateY(-16px) rotateX(5deg);
+    box-shadow: 0 40px 100px rgba(0, 245, 255, 0.15), 0 0 0 1px rgba(0, 245, 255, 0.1)
+}
+
+.hosting-card:hover::before {
+    opacity: 1
+}
+
+.hosting-card:hover::after {
+    opacity: 1;
+    transform: scaleX(1)
+}
+
+/* Staggered Animation on Load */
+.hosting-card:nth-child(1) {
+    animation: cardFloat 0.8s ease 0.1s backwards
+}
+
+.hosting-card:nth-child(2) {
+    animation: cardFloat 0.8s ease 0.2s backwards
+}
+
+.hosting-card:nth-child(3) {
+    animation: cardFloat 0.8s ease 0.3s backwards
+}
+
+.hosting-card:nth-child(4) {
+    animation: cardFloat 0.8s ease 0.4s backwards
+}
+
+@keyframes cardFloat {
+    from {
+        opacity: 0;
+        transform: translateY(60px) rotateX(-10deg)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) rotateX(0deg)
+    }
+}
+
+/* Animated Icon */
+.hosting-icon {
+    font-size: 4.5rem;
+    margin-bottom: 28px;
+    filter: drop-shadow(0 0 40px rgba(0, 245, 255, 0.5));
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-block
+}
+
+.hosting-card:hover .hosting-icon {
+    transform: scale(1.2) translateY(-8px) rotateY(15deg);
+    filter: drop-shadow(0 0 60px rgba(0, 245, 255, 0.7))
+}
+
+.hosting-card h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+    transition: color 0.3s
+}
+
+.hosting-card:hover h3 {
+    color: #00f5ff
+}
+
+.hosting-card p {
+    color: rgba(148, 163, 184, 0.85);
+    font-size: 0.95rem;
+    margin-bottom: 28px;
+    line-height: 1.8
+}
+
+/* Price Tag with Glow */
+.hosting-price {
+    display: inline-block;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, rgba(0, 245, 255, 0.18) 0%, rgba(0, 245, 255, 0.05) 100%);
+    border: 1px solid rgba(0, 245, 255, 0.25);
+    border-radius: 100px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #00f5ff;
+    margin-bottom: 20px;
+    box-shadow: 0 0 30px rgba(0, 245, 255, 0.15);
+    transition: all 0.4s
+}
+
+.hosting-card:hover .hosting-price {
+    box-shadow: 0 0 50px rgba(0, 245, 255, 0.3);
+    transform: scale(1.05)
+}
+
+.hosting-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(100, 116, 139, 0.8);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.4s;
+    padding: 8px 0
+}
+
+.hosting-link:hover {
+    color: #00f5ff;
+    gap: 14px
+}
+
+@media(max-width:1200px) {
+    .hosting-grid {
+        grid-template-columns: repeat(2, 1fr)
+    }
+}
+
+@media(max-width:650px) {
+    .hosting-grid {
+        grid-template-columns: 1fr
+    }
+}

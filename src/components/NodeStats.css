@@ -1,0 +1,376 @@
+.node-stats {
+    position: relative;
+    z-index: 1;
+    padding: 140px 0;
+    background: radial-gradient(ellipse 100% 50% at 50% 100%, rgba(0, 245, 255, 0.05) 0%, transparent 50%)
+}
+
+.status-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+    margin-bottom: 64px;
+    flex-wrap: wrap
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 36px;
+    background: linear-gradient(135deg, rgba(0, 245, 255, 0.1) 0%, rgba(0, 245, 255, 0.02) 100%);
+    border: 1px solid rgba(0, 245, 255, 0.15);
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 700;
+    color: rgba(148, 163, 184, 0.95)
+}
+
+.status-indicator.live {
+    border-color: rgba(34, 197, 94, 0.5);
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.12) 0%, rgba(34, 197, 94, 0.02) 100%)
+}
+
+.status-indicator.warning {
+    border-color: rgba(245, 158, 11, 0.5);
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, rgba(245, 158, 11, 0.02) 100%)
+}
+
+.status-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    position: relative
+}
+
+.status-indicator.live .status-dot {
+    background: #22c55e;
+    box-shadow: 0 0 30px #22c55e;
+    animation: dotPulse 2s infinite
+}
+
+.status-indicator.warning .status-dot {
+    background: #f59e0b;
+    box-shadow: 0 0 30px #f59e0b;
+    animation: dotPulse 2s infinite
+}
+
+@keyframes dotPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 currentColor, 0 0 30px currentColor
+    }
+
+    50% {
+        box-shadow: 0 0 0 10px transparent, 0 0 40px currentColor
+    }
+}
+
+.last-update {
+    font-size: 13px;
+    color: rgba(100, 116, 139, 0.7);
+    margin-left: 8px
+}
+
+.refresh-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 36px;
+    background: linear-gradient(135deg, rgba(0, 245, 255, 0.15) 0%, rgba(0, 245, 255, 0.05) 100%);
+    border: 1px solid rgba(0, 245, 255, 0.3);
+    border-radius: 18px;
+    color: #00f5ff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: inherit
+}
+
+.refresh-btn:hover {
+    background: linear-gradient(135deg, rgba(0, 245, 255, 0.25) 0%, rgba(0, 245, 255, 0.1) 100%);
+    border-color: #00f5ff;
+    transform: translateY(-4px);
+    box-shadow: 0 15px 40px rgba(0, 245, 255, 0.25)
+}
+
+.refresh-btn svg {
+    width: 22px;
+    height: 22px
+}
+
+.refresh-btn svg.spinning {
+    animation: spin 1s linear infinite
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg)
+    }
+}
+
+/* Centered Node Grid */
+.nodes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    max-width: 1050px;
+    margin: 0 auto
+}
+
+.loading-state {
+    grid-column: 1/-1;
+    text-align: center;
+    padding: 120px
+}
+
+.loader {
+    width: 80px;
+    height: 80px;
+    border: 4px solid rgba(0, 245, 255, 0.15);
+    border-top-color: #00f5ff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 32px;
+    box-shadow: 0 0 50px rgba(0, 245, 255, 0.3)
+}
+
+.loading-state p {
+    color: rgba(100, 116, 139, 0.85);
+    font-size: 17px;
+    font-weight: 500
+}
+
+/* Ultra Premium Node Cards */
+.node-card {
+    background: linear-gradient(145deg, rgba(15, 25, 40, 0.95) 0%, rgba(5, 10, 20, 0.98) 100%);
+    border: 1px solid rgba(0, 245, 255, 0.15);
+    border-radius: 40px;
+    padding: 44px;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(20px)
+}
+
+.node-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #00f5ff 0%, #0891b2 25%, #22d3ee 50%, #06b6d4 75%, #00f5ff 100%);
+    background-size: 200% 100%;
+    animation: flowLine 3s linear infinite
+}
+
+.node-card.sg::before {
+    background: linear-gradient(90deg, #f59e0b 0%, #d97706 25%, #fbbf24 50%, #d97706 75%, #f59e0b 100%);
+    background-size: 200% 100%
+}
+
+@keyframes flowLine {
+    0% {
+        background-position: 200% 0
+    }
+
+    100% {
+        background-position: 0% 0
+    }
+}
+
+.node-card:hover {
+    border-color: rgba(0, 245, 255, 0.4);
+    transform: translateY(-12px);
+    box-shadow: 0 40px 100px rgba(0, 245, 255, 0.2)
+}
+
+.node-header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 40px
+}
+
+.node-flag-lg {
+    font-size: 4.5rem;
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.5));
+    animation: flagFloat 4s ease-in-out infinite
+}
+
+@keyframes flagFloat {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg)
+    }
+
+    50% {
+        transform: translateY(-8px) rotate(3deg)
+    }
+}
+
+.node-info h3 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em
+}
+
+.node-location {
+    font-size: 14px;
+    color: rgba(100, 116, 139, 0.85);
+    font-weight: 600
+}
+
+.node-status {
+    margin-left: auto;
+    padding: 14px 28px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px
+}
+
+.node-status.online {
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.2) 0%, rgba(34, 197, 94, 0.08) 100%);
+    color: #22c55e;
+    box-shadow: 0 0 30px rgba(34, 197, 94, 0.3);
+    animation: statusGlow 2s ease-in-out infinite
+}
+
+.node-status.offline {
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(239, 68, 68, 0.08) 100%);
+    color: #ef4444
+}
+
+@keyframes statusGlow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 30px rgba(34, 197, 94, 0.3)
+    }
+
+    50% {
+        box-shadow: 0 0 50px rgba(34, 197, 94, 0.5)
+    }
+}
+
+.node-metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-bottom: 32px
+}
+
+.metric-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 14px;
+    font-weight: 600
+}
+
+.metric-header span:first-child {
+    color: rgba(148, 163, 184, 0.9)
+}
+
+.metric-value {
+    font-weight: 800;
+    color: #00f5ff;
+    font-size: 16px
+}
+
+.metric-bar {
+    height: 18px;
+    background: rgba(0, 245, 255, 0.08);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.3)
+}
+
+.metric-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #00f5ff 0%, #0891b2 30%, #22d3ee 60%, #06b6d4 100%);
+    background-size: 200% 100%;
+    border-radius: 12px;
+    transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 30px rgba(0, 245, 255, 0.5);
+    position: relative;
+    animation: barFlow 2s linear infinite
+}
+
+@keyframes barFlow {
+    0% {
+        background-position: 200% 0
+    }
+
+    100% {
+        background-position: 0% 0
+    }
+}
+
+.metric-fill.sg {
+    background: linear-gradient(90deg, #f59e0b 0%, #d97706 30%, #fbbf24 60%, #d97706 100%);
+    box-shadow: 0 0 30px rgba(245, 158, 11, 0.5)
+}
+
+.metric-detail {
+    font-size: 13px;
+    color: rgba(100, 116, 139, 0.8);
+    margin-top: 12px;
+    font-weight: 600
+}
+
+.servers-metric {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 28px;
+    background: linear-gradient(135deg, rgba(0, 245, 255, 0.1) 0%, rgba(0, 245, 255, 0.03) 100%);
+    border: 1px solid rgba(0, 245, 255, 0.15);
+    border-radius: 20px
+}
+
+.servers-label {
+    font-size: 15px;
+    color: rgba(148, 163, 184, 0.9);
+    font-weight: 600
+}
+
+.servers-count {
+    font-size: 3rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #00f5ff, #22d3ee);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent
+}
+
+.node-footer {
+    padding-top: 28px;
+    border-top: 1px solid rgba(0, 245, 255, 0.1)
+}
+
+.node-fqdn {
+    font-size: 14px;
+    color: rgba(100, 116, 139, 0.75);
+    font-family: 'SF Mono', Monaco, Consolas, monospace;
+    letter-spacing: 0.5px
+}
+
+@media(max-width:1000px) {
+    .nodes-grid {
+        grid-template-columns: 1fr;
+        max-width: 550px
+    }
+
+    .status-bar {
+        flex-direction: column;
+        gap: 20px
+    }
+}

@@ -1,0 +1,280 @@
+.pricing {
+    position: relative;
+    z-index: 1;
+    padding: 140px 0
+}
+
+/* Region Tabs */
+.region-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 72px
+}
+
+.region-tab {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 44px;
+    background: linear-gradient(135deg, rgba(0, 245, 255, 0.08) 0%, rgba(0, 245, 255, 0.02) 100%);
+    border: 1px solid rgba(0, 245, 255, 0.15);
+    border-radius: 20px;
+    color: rgba(148, 163, 184, 0.9);
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: inherit;
+    position: relative;
+    overflow: hidden
+}
+
+.region-tab::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 100%, rgba(0, 245, 255, 0.2), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s
+}
+
+.region-tab:hover {
+    border-color: rgba(0, 245, 255, 0.5);
+    transform: translateY(-4px)
+}
+
+.region-tab:hover::before {
+    opacity: 1
+}
+
+.region-tab.active {
+    background: linear-gradient(135deg, rgba(0, 245, 255, 0.18) 0%, rgba(0, 245, 255, 0.06) 100%);
+    border-color: #00f5ff;
+    color: #00f5ff;
+    box-shadow: 0 0 60px rgba(0, 245, 255, 0.25), 0 0 0 1px rgba(0, 245, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.1)
+}
+
+.premium-badge {
+    padding: 7px 16px;
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(245, 158, 11, 0.4)
+}
+
+/* Centered Pricing Grid */
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    max-width: 1120px;
+    margin: 0 auto
+}
+
+/* Ultra Premium Cards */
+.pricing-card {
+    background: linear-gradient(145deg, rgba(15, 25, 40, 0.9) 0%, rgba(5, 10, 20, 0.95) 100%);
+    border: 1px solid rgba(0, 245, 255, 0.1);
+    border-radius: 36px;
+    padding: 52px 40px;
+    position: relative;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    text-align: center;
+    overflow: hidden
+}
+
+.pricing-card::before {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: -100%;
+    width: 300%;
+    height: 300%;
+    background: conic-gradient(from 0deg, transparent, rgba(0, 245, 255, 0.08), transparent 30%);
+    opacity: 0;
+    transition: opacity 0.5s
+}
+
+.pricing-card:hover {
+    border-color: rgba(0, 245, 255, 0.3);
+    transform: translateY(-16px) scale(1.02);
+    box-shadow: 0 40px 100px rgba(0, 245, 255, 0.15)
+}
+
+.pricing-card:hover::before {
+    opacity: 1;
+    animation: rotateCard 8s linear infinite
+}
+
+@keyframes rotateCard {
+    from {
+        transform: rotate(0deg)
+    }
+
+    to {
+        transform: rotate(360deg)
+    }
+}
+
+/* Popular Card */
+.pricing-card.popular {
+    background: linear-gradient(145deg, rgba(0, 245, 255, 0.12) 0%, rgba(5, 10, 20, 0.95) 100%);
+    border-color: rgba(0, 245, 255, 0.4);
+    transform: scale(1.05)
+}
+
+.pricing-card.popular::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: 38px;
+    background: linear-gradient(135deg, #00f5ff, #0891b2, #22d3ee, #00f5ff);
+    background-size: 400% 400%;
+    z-index: -1;
+    animation: borderFlow 4s ease infinite;
+    opacity: 0.5
+}
+
+.pricing-card.popular:hover {
+    transform: translateY(-20px) scale(1.07);
+    box-shadow: 0 50px 120px rgba(0, 245, 255, 0.25)
+}
+
+@keyframes borderFlow {
+    0% {
+        background-position: 0% 50%
+    }
+
+    50% {
+        background-position: 100% 50%
+    }
+
+    100% {
+        background-position: 0% 50%
+    }
+}
+
+.popular-badge {
+    position: absolute;
+    top: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 14px 36px;
+    background: linear-gradient(135deg, #00f5ff 0%, #0891b2 100%);
+    border-radius: 0 0 24px 24px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #020408;
+    letter-spacing: 1.5px;
+    box-shadow: 0 10px 40px rgba(0, 245, 255, 0.5)
+}
+
+.pricing-card h3 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+    margin-top: 24px;
+    letter-spacing: -0.01em
+}
+
+.plan-desc {
+    color: rgba(100, 116, 139, 0.85);
+    font-size: 15px;
+    margin-bottom: 32px
+}
+
+.plan-price {
+    margin-bottom: 40px
+}
+
+.plan-price .amount {
+    font-size: 4.5rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #00f5ff 0%, #22d3ee 30%, #0891b2 60%, #06b6d4 100%);
+    background-size: 300% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+    animation: priceFlow 4s linear infinite
+}
+
+.plan-price .period {
+    color: rgba(100, 116, 139, 0.8);
+    font-size: 18px;
+    font-weight: 600
+}
+
+@keyframes priceFlow {
+    0% {
+        background-position: 0% center
+    }
+
+    100% {
+        background-position: 300% center
+    }
+}
+
+.plan-features {
+    list-style: none;
+    margin-bottom: 40px;
+    text-align: left
+}
+
+.plan-features li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(0, 245, 255, 0.06);
+    font-size: 15px;
+    color: rgba(148, 163, 184, 0.9);
+    font-weight: 500;
+    transition: all 0.3s
+}
+
+.plan-features li:hover {
+    color: #f0f9ff;
+    padding-left: 8px
+}
+
+.plan-features li:last-child {
+    border-bottom: none
+}
+
+.plan-features svg {
+    width: 22px;
+    height: 22px;
+    color: #00f5ff;
+    flex-shrink: 0
+}
+
+.pricing-note {
+    text-align: center;
+    color: rgba(100, 116, 139, 0.8);
+    font-size: 16px;
+    margin-top: 60px;
+    font-weight: 600
+}
+
+@media(max-width:1050px) {
+    .pricing-grid {
+        grid-template-columns: 1fr;
+        max-width: 450px
+    }
+
+    .pricing-card.popular {
+        transform: none
+    }
+
+    .pricing-card.popular:hover {
+        transform: translateY(-16px)
+    }
+
+    .region-tabs {
+        flex-direction: column;
+        align-items: center
+    }
+}
